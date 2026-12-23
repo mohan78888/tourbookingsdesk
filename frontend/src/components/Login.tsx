@@ -277,17 +277,19 @@ const Login: React.FC<LoginProps> = ({ onBack, onSuccess }) => {
                     <span>Signing in with Google...</span>
                   </div>
                 ) : (
-                  <div className="w-full flex justify-center overflow-hidden rounded-lg">
-                    <GoogleLogin
-                      onSuccess={handleGoogleSuccess}
-                      onError={() => setError('Google sign-in failed. Please try again.')}
-                      shape="rectangular"
-                      size="medium"
-                      theme="outline"
-                      width="290"
-                      text="continue_with"
-                    />
-                  </div>
+                  Boolean(process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID) && (
+                    <div className="w-full flex justify-center overflow-hidden rounded-lg">
+                      <GoogleLogin
+                        onSuccess={handleGoogleSuccess}
+                        onError={() => setError('Google sign-in failed. Please try again.')}
+                        shape="rectangular"
+                        size="medium"
+                        theme="outline"
+                        width="290"
+                        text="continue_with"
+                      />
+                    </div>
+                  )
                 )}
               </div>
 

@@ -299,7 +299,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
                     <span>Signing in with Google...</span>
                   </div>
                 ) : (
-                  isOpen && (
+                  isOpen && Boolean(process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID) && (
                     <div className="w-full flex justify-center overflow-hidden rounded-xl">
                       <GoogleLogin
                         onSuccess={handleGoogleSuccess}
